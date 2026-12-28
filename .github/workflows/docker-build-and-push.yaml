@@ -17,7 +17,7 @@ jobs:
               with:
                 context: ./03-Actions/project-files #part to folder containing code etc
                 push: true
-                tags: mokwen/flask-app-1:v1.0.0
+                tags: ${{ secrets.DOCKERHUB_USERNAME }}/flask-app-1:v1.0.0
             - name: Run Container
               run: docker run -d -p 5000:5000 --name flask-container mokwen/flask-app-1:v1.0.0
             - name: Smoke Test
