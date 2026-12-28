@@ -1,0 +1,28 @@
+name: build and push to docker hub
+on: push
+
+jobs:
+    flask-ci-job:
+        runs-on: ubuntu-latest
+        steps:
+            - name: checkout-code
+              uses: actions/checkout@v6
+            - name: Login to Docker Hub
+              uses: docker/login-action@v4
+              with:
+                username: ${{ secrets.DOCKERHUB_USERNAME }}
+                password: ${{ secrets.DOCKERHUB_TOKEN }}            
+            - name: Build and Push Docker Image
+              uses: docker/build-push-action@v7
+              with:
+                context: ./03-Actions/project-files #part to folder containing code etc
+                push: true
+                tags: mokwen/flask-app-1:v1.0.0
+            - name: Run Container
+              run: docker run -d -p 5000:5000 --name flask-container flask-app-1:v1.0.0
+            - name: Smoke Test
+              run: |
+                sleep 5
+                curl http://localhost:5000
+
+  
