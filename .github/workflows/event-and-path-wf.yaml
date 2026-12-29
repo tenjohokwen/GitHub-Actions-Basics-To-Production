@@ -7,6 +7,8 @@ on:
       #paths: 
           #- .github/workflows
           #- 04-Filters-Variables-Expressions-Contexts 
+env:
+   workflowLevel: WF_VAL          
 
 jobs:
    display-vaiables:
@@ -41,4 +43,16 @@ jobs:
               echo "Number of runs (including re-runs): ${{github.run_attempt}}"
               echo "Number of runs (EXCLUDING re-runs): ${{github.run_number}}"
               echo "Currently running workflow name: ${{github.workflow}}"
+   display-env:
+      runs-on: ubuntu-latest
+      env:
+         jobLevel: job_VAL
+      steps:
+          - name: step1
+            env:
+               stepLevel: "STEP VALUE"
+            run: |
+              echo "Global workflow env value: ${{env.workflowLevel}}"
+              echo "Job env value: ${{env.jobLevel}}"
+              echo "Global step env value: ${{env.stepLevel}}"
 
