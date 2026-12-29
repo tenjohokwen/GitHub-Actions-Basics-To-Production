@@ -9,7 +9,7 @@ on:
           #- 04-Filters-Variables-Expressions-Contexts 
 
 jobs:
-   display-context:
+   display-vaiables:
       runs-on: ubuntu-latest
       steps:
           - name: step1
@@ -24,5 +24,21 @@ jobs:
               echo "Run logs retention period: $GITHUB_RETENTION_DAYS"
               echo "Number of runs (including re-runs): $GITHUB_RUN_ATTEMPT"
               echo "Number of runs (EXCLUDING re-runs): $GITHUB_RUN_NUMBER"
-              echo "Currently running workflow: $GITHUB_WORKFLOW"
+              echo "Currently running workflow name: $GITHUB_WORKFLOW"
+   display-context:
+      runs-on: ubuntu-latest
+      steps:
+          - name: step1
+            run: |
+              echo "github action: ${{github.action}}"
+              echo "github action repository: ${{github.action_repository}}"
+              echo "Triggered by: ${{github.actor}}"
+              echo "Workflow metadata: ${{github.artifacts_list}}"
+              echo "Triggering event: ${{github.event_name}}"
+              echo "Triggering branch or tag: ${{github.ref}}"
+              echo "Workflow Trigger (branch or tag?): ${{github.ref_type}}"
+              echo "Run logs retention period: ${{github.retention_days}}"
+              echo "Number of runs (including re-runs): ${{github.run_attempt}}"
+              echo "Number of runs (EXCLUDING re-runs): ${{github.run_number}}"
+              echo "Currently running workflow name: ${{github.workflow}}"
 
