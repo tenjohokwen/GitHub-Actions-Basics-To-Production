@@ -4,9 +4,9 @@ on:
       branches: 
           - chapter4-filters-expressions
 
-      paths: 
+      #paths: 
           #- .github/workflows
-          - 04-Filters-Variables-Expressions-Contexts 
+          #- 04-Filters-Variables-Expressions-Contexts 
 
 jobs:
    display-context:
