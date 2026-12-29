@@ -1,0 +1,28 @@
+name: event and path
+on: 
+   push:
+      branches: 
+          - chapter4-filters-expressions
+
+      paths: 
+          - .github/workflows
+          - 04-Filters-Variables-Expressions-Contexts 
+
+jobs:
+   display-context:
+      runs-on: ubuntu-latest
+      steps:
+         name: step1
+         run: |
+         echo "github action: $GITHUB_ACTION"
+         echo "github action repository: $GITHUB_ACTION_REPOSITORY"
+         echo "Triggered by: $GITHUB_ACTOR"
+         echo "Workflow metadata: $GITHUB_ARTIFACTS_LIST"
+         echo "Triggering event: $GITHUB_EVENT_NAME"
+         echo "Triggering branch or tag: $GITHUB_REF"
+         echo "Workflow Trigger (branch or tag?): $GITHUB_REF_TYPE"
+         echo "Run logs retention period: $GITHUB_RETENTION_DAYS"
+         echo "Number of runs (including re-runs): $GITHUB_RUN_ATTEMPT"
+         echo "Number of runs (EXCLUDING re-runs): $GITHUB_RUN_NUMBER"
+         echo "Currently running workflow: $GITHUB_WORKFLOW"
+
