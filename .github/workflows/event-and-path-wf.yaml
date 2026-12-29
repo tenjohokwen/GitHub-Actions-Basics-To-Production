@@ -5,7 +5,7 @@ on:
           - chapter4-filters-expressions
 
       paths: 
-          - .github/workflows
+          #- .github/workflows
           - 04-Filters-Variables-Expressions-Contexts 
 
 jobs:
