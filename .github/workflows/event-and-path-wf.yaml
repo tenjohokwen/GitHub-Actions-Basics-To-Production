@@ -56,3 +56,15 @@ jobs:
               echo "Job env value: ${{env.jobLevel}}"
               echo "Global step env value: ${{env.stepLevel}}"
 
+   conditionalSteps:
+      runs-on: ubuntu-latest
+      steps:
+          - name: Demonstrate Feature Branch Condition
+            if: ${{ startsWith(github.ref_name, 'feature/') }}
+            run: |
+              echo "Feature branch detected successfully"
+
+          - name: Demonstrate Main Branch Condition
+            if: ${{ github.ref == 'refs/heads/main' }}
+            run: |
+              echo "Main branch deployment logic triggered"
