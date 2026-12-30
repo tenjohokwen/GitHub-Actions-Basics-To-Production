@@ -28,5 +28,42 @@ jobs:
               echo "Number of runs (including re-runs): $GITHUB_RUN_ATTEMPT"
               echo "Number of runs (EXCLUDING re-runs): $GITHUB_RUN_NUMBER"
               echo "Currently running workflow name: $GITHUB_WORKFLOW"
+
          - name: Display workflow metadata
-           run:  cat $GITHUB_ARTIFACTS_LIST    
+           run:  cat $GITHUB_ARTIFACTS_LIST 
+
+         - name: Echo env file before image tag generation
+           run: |
+             echo "The following are the contents of the env file..."
+             cat $GITHUB_ENV
+
+         - name: Checkout Repository
+           uses: actions/checkout@v7
+
+         - name: Generate Dynamic Image Tag
+           run: |
+             echo "IMAGE_TAG=v${GITHUB_RUN_NUMBER}-${GITHUB_SHA::7}" >> $GITHUB_ENV
+
+         - name: Echo env file after image tag addition
+           run: |
+             echo "The following are the contents of the env file..."
+             cat $GITHUB_ENV
+
+         - name: Display Build Information
+           run: |
+             echo "Image Tag: $IMAGE_TAG"
+
+         - name: Login to DockerHub
+           uses: docker/login-action@v4
+           with:
+             username: ${{ secrets.DOCKERHUB_USERNAME }}
+             password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+         - name: Build Docker Image
+           uses: docker/build-push-action@v7
+           with:
+             context: ./05-Functions/project-files/app
+             push: false
+             tags: ${{ secrets.DOCKERHUB_USERNAME }}/ch05-app:${{ env.IMAGE_TAG }}
+
+                            
