@@ -1,0 +1,32 @@
+name: Conditional workflow run
+on:
+   push: 
+      branches:
+        - main
+        - chapter5-functions
+      paths:
+         - ".github/workflows/**"
+
+   pull_request:  
+      branches:
+         - main   
+
+jobs:
+   runJobConditionally:
+      if: ${{ (github.event_name == 'push' && startsWith(github.ref_name, 'chapter')) || (github.event_name == 'pull_request' && github.base_ref == 'main' && !contains(github.event.pull_request.title, 'WIP')) }}   
+      run-on: ubuntu-latest
+      steps:
+         name: display env info
+         run: |
+              echo "github action: $GITHUB_ACTION"
+              echo "github action repository: $GITHUB_ACTION_REPOSITORY"
+              echo "Triggered by: $GITHUB_ACTOR"
+              echo "Workflow metadata: $GITHUB_ARTIFACTS_LIST"
+              echo "Triggering event: $GITHUB_EVENT_NAME"
+              echo "Triggering branch or tag: $GITHUB_REF"
+              echo "Workflow Trigger (branch or tag?): $GITHUB_REF_TYPE"
+              echo "Number of runs (including re-runs): $GITHUB_RUN_ATTEMPT"
+              echo "Number of runs (EXCLUDING re-runs): $GITHUB_RUN_NUMBER"
+              echo "Currently running workflow name: $GITHUB_WORKFLOW"
+         name: Display workflow metadata
+         run:  cat $GITHUB_ARTIFACTS_LIST    
