@@ -16,8 +16,8 @@ jobs:
       if: ${{ (github.event_name == 'push' && startsWith(github.ref_name, 'chapter')) || (github.event_name == 'pull_request' && github.base_ref == 'main' && !contains(github.event.pull_request.title, 'WIP')) }}   
       runs-on: ubuntu-latest
       steps:
-         name: display env info
-         run: |
+         - name: display env info
+           run: |
               echo "github action: $GITHUB_ACTION"
               echo "github action repository: $GITHUB_ACTION_REPOSITORY"
               echo "Triggered by: $GITHUB_ACTOR"
@@ -28,5 +28,5 @@ jobs:
               echo "Number of runs (including re-runs): $GITHUB_RUN_ATTEMPT"
               echo "Number of runs (EXCLUDING re-runs): $GITHUB_RUN_NUMBER"
               echo "Currently running workflow name: $GITHUB_WORKFLOW"
-         name: Display workflow metadata
-         run:  cat $GITHUB_ARTIFACTS_LIST    
+         - name: Display workflow metadata
+           run:  cat $GITHUB_ARTIFACTS_LIST    
