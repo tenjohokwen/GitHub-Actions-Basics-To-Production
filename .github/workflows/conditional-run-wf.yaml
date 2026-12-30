@@ -9,7 +9,10 @@ on:
 
    pull_request:  
       branches:
-         - main   
+         - main  
+env:
+   APPLICATION_NAME: flask-app-1  
+   DOCKER_USERNAME: ${{secrets.DOCKERHUB_USERNAME}}        
 
 jobs:
    runJobConditionally:
@@ -64,6 +67,33 @@ jobs:
            with:
              context: ./05-Functions/project-files/app
              push: false
-             tags: ${{ secrets.DOCKERHUB_USERNAME }}/ch05-app:${{ env.IMAGE_TAG }}
+             tags: ${{ secrets.DOCKERHUB_USERNAME }}/${{env.APPLICATION_NAME}}:${{ env.IMAGE_TAG }}
 
+         - name: Run Container
+           run: |
+             docker run -d \
+               -p 5000:5000 \
+               --name flask-container \
+               $DOCKER_USERNAME/$APPLICATION_NAME:$IMAGE_TAG 
+
+         - name: Smoke Test Application
+           run: |
+             sleep 5
+             curl --fail http://localhost:5000
+             curl --fail http://localhost:5000/health
+
+         - name: Push Docker Image To DockerHub
+           if: ${{ success() }}
+           run: |
+             docker push $DOCKER_USERNAME/$APPLICATION_NAME:$IMAGE_TAG
+
+         - name: Collect Container Logs
+           if: ${{ failure() }}
+           run: |
+             docker logs flask-container
+
+         - name: Cleanup Containers
+           if: ${{ always() }}
+           run: |
+             docker rm -f flask-container || true
                             
