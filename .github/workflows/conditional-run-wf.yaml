@@ -14,7 +14,7 @@ on:
 jobs:
    runJobConditionally:
       if: ${{ (github.event_name == 'push' && startsWith(github.ref_name, 'chapter')) || (github.event_name == 'pull_request' && github.base_ref == 'main' && !contains(github.event.pull_request.title, 'WIP')) }}   
-      run-on: ubuntu-latest
+      runs-on: ubuntu-latest
       steps:
          name: display env info
          run: |
