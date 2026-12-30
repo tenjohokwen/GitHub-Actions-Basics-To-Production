@@ -1,0 +1,29 @@
+name: chapter 07 outputs
+on:
+  push:
+
+jobs:
+  demo-output-step:
+    runs-on: ubuntu-latest
+    steps:
+      - name: creates output
+        id: ch07_step1
+        run: echo "version=v111" >> $GITHUB_OUTPUT
+      - name: consumes output  
+        run: echo "The version number is ${{steps.ch07_step1.outputs.version}}"
+
+  demo-output-job: 
+    runs-on: ubuntu-latest
+    steps:
+      - name: generates job output
+        id: ch07_demo-output-job_step1
+        run: echo "app_name=demo-app" >> $GITHUB_OUTPUT
+    outputs:
+      application_name: ${{steps.ch07_demo-output-job_step1.outputs.app_name}}    
+
+  demo-consumer-job:
+    runs-on: ubuntu-latest
+    needs:  demo-output-job
+    steps:
+      - name: consumes from previous job
+        run: echo ${{needs.demo-output-job.outputs.application_name}}        
