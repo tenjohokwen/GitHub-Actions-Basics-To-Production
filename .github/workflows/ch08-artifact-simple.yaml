@@ -4,7 +4,7 @@ on:
     branches: 
       - chapter08-artifacts-and-caching
     paths: 
-        - ".github/workflows/**"
+        - ".github/workflows/ch08-artifact-simple.yaml"
 
 jobs:
   createArtifactJob:

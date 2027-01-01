@@ -5,7 +5,7 @@ on:
     branches: 
       - chapter08-artifacts-and-caching
     paths: 
-        - ".github/workflows/**"
+        - ".github/workflows/ch08-caching-demo.yaml"
 
 
 jobs:
@@ -36,7 +36,7 @@ jobs:
         run: |
           ls -l
           pwd
-          pip install -r ./08-Artifacts-&-Caching/project-files-2/requirements.txt/requirements.txt
+          pip install -r 08-Artifacts-&-Caching/project-files-2/requirements.txt/requirements.txt
 
   test-job:
     runs-on: ubuntu-latest
@@ -66,4 +66,4 @@ jobs:
 
       - name: Install Dependencies
         run: |
-          pip install -r ./08-Artifacts-&-Caching/project-files-2/requirements.txt
+          pip install -r 08-Artifacts-&-Caching/project-files-2/requirements.txt
