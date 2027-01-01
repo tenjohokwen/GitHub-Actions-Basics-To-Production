@@ -18,6 +18,8 @@ jobs:
 
   consumeArtifactJob:
     runs-on: ubuntu-latest
+    needs: 
+      - createArtifactJob
     steps:
       - name: Download artifact to this runner and read contents
         uses: actions/download-artifact@v8
