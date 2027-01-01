@@ -1,6 +1,10 @@
 name: Basic artifact example
 on:
   push:
+    branches: 
+      - chapter08-artifacts-and-caching
+    paths: 
+        - ".github/workflows/**"
 
 jobs:
   createArtifactJob:

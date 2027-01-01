@@ -2,6 +2,10 @@ name: 01 - Artifacts Demo
 
 on:
   push:
+    branches: 
+      - chapter08-artifacts-and-caching
+    paths: 
+        - ".github/workflows/ch08-artifact-demo.yaml"
 
 jobs:
   flask-ci-job:

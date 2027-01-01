@@ -34,6 +34,8 @@ jobs:
 
       - name: Install Dependencies
         run: |
+          ls -l
+          pwd
           pip install -r ./08-Artifacts-&-Caching/project-files-2/requirements.txt/requirements.txt
 
   test-job:
