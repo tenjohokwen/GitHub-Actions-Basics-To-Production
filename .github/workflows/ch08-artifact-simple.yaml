@@ -1,0 +1,29 @@
+name: Basic artifact example
+on:
+  push:
+
+jobs:
+  createArtifactJob:
+    runs-on: ubuntu-latest
+    steps:
+      - name: create file with content
+        run: echo "This file is created in the workflow and can hold logs, test results etc" > myartifact.txt
+      - name: upload artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: mySimpleArtifact
+          path: myartifact.txt
+          retention-days: 1
+
+
+  consumeArtifactJob:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download artifact to this runner and read contents
+        uses: actions/download-artifact@v8
+        with:
+          name: mySimpleArtifact
+      - name: Read the unzipped file
+        run: |
+          echo "About to display the contents of the downloaded file. The file has been downloaded to this runner in the current dir and unzipped."
+          cat myartifact.txt    
